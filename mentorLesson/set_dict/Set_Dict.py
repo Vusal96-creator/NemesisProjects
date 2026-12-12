@@ -1,6 +1,6 @@
-from dotenv import load_dotenv
-
-load_dotenv()
+# from dotenv import load_dotenv
+#
+# load_dotenv()
 
 #set
 #
@@ -40,13 +40,13 @@ load_dotenv()
 # yalniz_a=sinif_a - sinif_b
 # print(yalniz_a)
 
-telebe={
-    "ad":"Vusal",
-    "age": 20,
-    "fakulte":"Informatika",
-    "herbi_veziyyeti": True,
-    "soyad":"Vusal"
-}
+# telebe={
+#     "ad":"Vusal",
+#     "age": 20,
+#     "fakulte":"Informatika",
+#     "herbi_veziyyeti": True,
+#     "soyad":"Vusal"
+# }
 # print(telebe)
 
 import json
@@ -67,13 +67,13 @@ import json
 
 from openai import OpenAI
 
-import os
-from openai import OpenAI
-
-client = OpenAI(
-    api_key=os.getenv("GROQ_API_KEY"),
-    base_url="https://api.groq.com/openai/v1",  # Groq endpoint
-)
+# import os
+# from openai import OpenAI
+#
+# client = OpenAI(
+#     api_key=os.getenv("GROQ_API_KEY"),
+#     base_url="https://api.groq.com/openai/v1",  # Groq endpoint
+# )
 #
 # def ai_sorus(sual):
 #     cavab = client.chat.completions.create(

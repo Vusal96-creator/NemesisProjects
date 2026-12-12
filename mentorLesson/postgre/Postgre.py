@@ -15,49 +15,49 @@ print("Postgres-ə uğurla qoşulduq!")
 conn.close()   # işimiz bitdi — bağlantını bağlayırıq
 
 
-from sqlalchemy import create_engine
-from sqlalchemy.orm import declarative_base, sessionmaker
-from sqlalchemy import Column, Integer, String, Boolean, DateTime
-
-
-# 1. Engine — bağlantı hovuzunu idarə edir
-# echo=True etsəniz, arxa planda gedən SQL-ləri görəcəksiniz (debug üçün)
-# postgresql://istifadəçi:şifrə@host:port/database_adı
-engine = create_engine("postgresql+psycopg2://postgres:Vusal9696=@localhost:5432/ai_course2")
-
-
-# 3. Session fabrikası
-# autocommit=False → dəyişiklikləri özümüz commit etməliyik
-SessionLocal = sessionmaker(bind=engine)
-
-# 4. Baza sinifi — bütün modellərimiz bunu miras alacaq
-Base = declarative_base()
-
-
-from sqlalchemy import Column, Integer, String, Boolean, DateTime
-from datetime import datetime
-
-class Kitab(Base):
-    __tablename__ = "kitablar2"
-
-    id =Column(Integer, primary_key=True)
-    name=Column(String)
-    muellif=Column(String)
-
-    def __repr__(self):
-        return f"<Kitab(id={self.id}, name='{self.name}', muellif='{self.muellif}')>"
-
-Base.metadata.create_all(bind=engine)
-
-
-db=SessionLocal()
+# from sqlalchemy import create_engine
+# from sqlalchemy.orm import declarative_base, sessionmaker
+# from sqlalchemy import Column, Integer, String, Boolean, DateTime
 #
-k1=Kitab(name="Lost Symbol",muellif="Dan Brown")
-db.add(k1)
-db.commit()
-db.refresh(k1)
 #
-print("Added book")
+# # 1. Engine — bağlantı hovuzunu idarə edir
+# # echo=True etsəniz, arxa planda gedən SQL-ləri görəcəksiniz (debug üçün)
+# # postgresql://istifadəçi:şifrə@host:port/database_adı
+# engine = create_engine("postgresql+psycopg2://postgres:Vusal9696=@localhost:5432/ai_course2")
+#
+#
+# # 3. Session fabrikası
+# # autocommit=False → dəyişiklikləri özümüz commit etməliyik
+# SessionLocal = sessionmaker(bind=engine)
+#
+# # 4. Baza sinifi — bütün modellərimiz bunu miras alacaq
+# Base = declarative_base()
+#
+#
+# from sqlalchemy import Column, Integer, String, Boolean, DateTime
+# from datetime import datetime
+#
+# class Kitab(Base):
+#     __tablename__ = "kitablar2"
+#
+#     id =Column(Integer, primary_key=True)
+#     name=Column(String)
+#     muellif=Column(String)
+#
+#     def __repr__(self):
+#         return f"<Kitab(id={self.id}, name='{self.name}', muellif='{self.muellif}')>"
+#
+# Base.metadata.create_all(bind=engine)
+#
+#
+# db=SessionLocal()
+# #
+# k1=Kitab(name="Lost Symbol",muellif="Dan Brown")
+# db.add(k1)
+# db.commit()
+# db.refresh(k1)
+# #
+# print("Added book")
 
 
 
@@ -84,7 +84,7 @@ print("Added book")
 
 
 
-db.close()
+# db.close()
 
 
 

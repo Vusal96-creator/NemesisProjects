@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from pydantic import BaseModel
 from sqlalchemy import select
 
-engine = create_engine("sqlite:///./qeyd.db")
+engine = create_engine("sqlite:///./qeyd2.db")
 
 SessionLocal = sessionmaker(bind=engine)
 
@@ -33,7 +33,7 @@ def session_ac():
 class YeniKitab(BaseModel):
     ad : str
     muellif : str
-
+#
 @app.post("/kitab")
 def kitab_yarat(kitab:YeniKitab,session: Session = Depends(session_ac)):
     kitab=Kitab(ad=kitab.ad,muellif=kitab.muellif)
@@ -41,14 +41,14 @@ def kitab_yarat(kitab:YeniKitab,session: Session = Depends(session_ac)):
     session.commit()
     session.refresh(kitab)
     return kitab.ad,kitab.muellif
-
-
+#
+#
 @app.get("/kitablar")
 def kitab_yarat2(session: Session = Depends(session_ac)):
     kitablar=session.execute(select(Kitab)).scalars().all()
     return kitablar
-
-
+#
+#
 import redis
 
 r = redis.Redis(host="localhost", port=6379, decode_responses=True)
@@ -65,7 +65,7 @@ def hava_goster(sheher: str):
     r.set(sheher, temp, ex=3600)
 
     return {"temp": temp, "menbe": "yeni"}
-
+#
 
 
 

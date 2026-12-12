@@ -30,6 +30,9 @@ print(netice)
 netice1=hesablama(3,4)
 print(netice1)
 
+netice2=hesablama(7,8)
+
+
 
 
 
